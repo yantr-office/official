@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import Link from "next/link";
 import { Menu, X, ArrowUpRight } from "lucide-react";
 import Logo from "./Logo";
 import { NAV_LINKS } from "@/lib/site";
@@ -48,30 +49,30 @@ export default function Navbar() {
       }`}
     >
       <div className="mx-auto flex h-18 max-w-6xl items-center justify-between px-6 py-4">
-        <a href="#top" aria-label="Yantr — home" onClick={() => setOpen(false)}>
+        <Link href="/#top" aria-label="Yantr — home" onClick={() => setOpen(false)}>
           <Logo />
-        </a>
+        </Link>
 
         <nav aria-label="Primary" className="hidden items-center gap-8 md:flex">
           {NAV_LINKS.map((link) => (
-            <a
+            <Link
               key={link.href}
-              href={link.href}
+              href={`/${link.href}`}
               className="text-sm font-medium text-mist/70 transition-colors hover:text-mist"
             >
               {link.label}
-            </a>
+            </Link>
           ))}
         </nav>
 
         <div className="hidden md:block">
-          <a
-            href="#contact"
+          <Link
+            href="/#contact"
             className="group inline-flex items-center gap-1.5 rounded-full bg-ember px-5 py-2.5 text-sm font-semibold text-ink transition-all hover:shadow-glow-ember hover:brightness-110"
           >
             Let&apos;s Build
             <ArrowUpRight className="h-4 w-4 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
-          </a>
+          </Link>
         </div>
 
         <button
@@ -94,24 +95,24 @@ export default function Navbar() {
           <ul className="flex flex-col gap-1">
             {NAV_LINKS.map((link) => (
               <li key={link.href}>
-                <a
-                  href={link.href}
+                <Link
+                  href={`/${link.href}`}
                   onClick={() => setOpen(false)}
                   className="block rounded-lg px-3 py-3 text-base font-medium text-mist/80 transition-colors hover:bg-[#0052CC]/5 hover:text-mist"
                 >
                   {link.label}
-                </a>
+                </Link>
               </li>
             ))}
           </ul>
-          <a
-            href="#contact"
+          <Link
+            href="/#contact"
             onClick={() => setOpen(false)}
             className="mt-4 inline-flex w-full items-center justify-center gap-1.5 rounded-full bg-ember px-5 py-3 text-sm font-semibold text-ink"
           >
             Let&apos;s Build
             <ArrowUpRight className="h-4 w-4" />
-          </a>
+          </Link>
         </nav>
       )}
     </header>

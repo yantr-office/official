@@ -1,3 +1,4 @@
+import Link from "next/link";
 import Logo from "./Logo";
 import { Phone, MapPin, ArrowUp } from "lucide-react";
 import { COMPANY, NAV_LINKS, SERVICES } from "@/lib/site";
@@ -9,9 +10,9 @@ export default function Footer() {
         <div className="grid gap-12 text-center lg:grid-cols-[1.3fr_0.8fr_1fr_1fr] lg:text-left">
           {/* Brand */}
           <div className="flex flex-col items-center gap-5 lg:items-start">
-            <a href="#top" aria-label="Back to top">
+            <Link href="/#top" aria-label="Back to top">
               <Logo />
-            </a>
+            </Link>
             <p className="max-w-sm text-sm leading-relaxed text-mist/60">
               We don&apos;t build ordinary solutions. We build the ones that make businesses grow
               fast — custom software, AI, cloud, SaaS, and websites engineered for aggressive scale.
@@ -28,9 +29,12 @@ export default function Footer() {
             <ul className="mt-5 flex flex-col items-center gap-3 lg:items-start">
               {NAV_LINKS.map((link) => (
                 <li key={link.href}>
-                  <a href={link.href} className="text-sm text-mist/70 transition-colors hover:text-mist">
+                  <Link
+                    href={`/${link.href}`}
+                    className="text-sm text-mist/70 transition-colors hover:text-mist"
+                  >
                     {link.label}
-                  </a>
+                  </Link>
                 </li>
               ))}
             </ul>
@@ -42,12 +46,12 @@ export default function Footer() {
             <ul className="mt-5 flex flex-col items-center gap-3 lg:items-start">
               {SERVICES.map((service) => (
                 <li key={service.slug}>
-                  <a
-                    href="#services"
+                  <Link
+                    href="/#services"
                     className="text-sm text-mist/70 transition-colors hover:text-mist"
                   >
                     {service.title}
-                  </a>
+                  </Link>
                 </li>
               ))}
             </ul>
@@ -80,13 +84,13 @@ export default function Footer() {
           <p className="font-mono text-[0.65rem] uppercase tracking-[0.2em] text-mist/40">
             {COMPANY.legalName} · engineered in {COMPANY.location}
           </p>
-          <a
-            href="#top"
+          <Link
+            href="/#top"
             className="inline-flex items-center gap-1.5 rounded-full border border-slate-900/15 bg-white px-4 py-2 text-xs font-semibold text-mist/70 shadow-sm transition-colors hover:border-tech/50 hover:text-tech"
           >
             Back to top
             <ArrowUp className="h-3.5 w-3.5" aria-hidden="true" />
-          </a>
+          </Link>
         </div>
       </div>
     </footer>

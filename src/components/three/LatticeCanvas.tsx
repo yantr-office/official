@@ -101,7 +101,6 @@ function LatticeScene() {
   // Scroll progress is sampled asynchronously (rAF-throttled) so useFrame
   // never touches the DOM — no layout thrash, steady 60fps.
   const scrollProgress = useRef(0);
-  const visible = useRef(true);
 
   useEffect(() => {
     let ticking = false;
@@ -125,21 +124,6 @@ function LatticeScene() {
     };
   }, []);
 
-  useEffect(() => {
-    const el = group.current?.parent?.parent as unknown as HTMLElement | null;
-    if (!el || typeof IntersectionObserver === "undefined") return;
-    const observer = new IntersectionObserver(
-      ([entry]) => {
-        visible.current = entry.isIntersecting;
-      },
-      { threshold: 0 }
-    );
-    // Observe the canvas container to pause rotation off-screen.
-    const canvas = document.querySelector("canvas");
-    if (canvas?.parentElement) observer.observe(canvas.parentElement);
-    return () => observer.disconnect();
-  }, []);
-
   const { points, colors, edges } = useMemo(() => {
     const nodeData = fibonacciSphere(NODE_COUNT, 2);
     const idx = buildEdges(nodeData.positions);
@@ -160,7 +144,7 @@ function LatticeScene() {
 
   useFrame((state, delta) => {
     const g = group.current;
-    if (!g || !visible.current) return;
+    if (!g) return;
     // Clamp delta so tab-switch spikes can't cause jumps.
     const dt = Math.min(delta, 0.05);
 
@@ -236,7 +220,7 @@ function LatticeScene() {
  * screens it swaps to the static SVG lattice so the WebGL cost never hits
  * mobile users. Mounted asynchronously via next/dynamic + Suspense.
  */
-export default function LatticeCanvas() {
+export default function LatticeCanvas({ frameloop = "always" }: { frameloop?: "always" | "never" }) {
   const [isMobile, setIsMobile] = useState(
     () => typeof window !== "undefined" && window.matchMedia("(max-width: 767px)").matches
   );
@@ -252,9 +236,10 @@ export default function LatticeCanvas() {
 
   return (
     <Canvas
-      dpr={[1, 1.75]}
+      frameloop={frameloop}
+      dpr={[1, 1.5]}
       camera={{ position: [0, 0, 7.2], fov: 42 }}
-      gl={{ antialias: true, alpha: true, powerPreference: "high-performance" }}
+      gl={{ antialias: true, alpha: true, powerPreference: "default" }}
       style={{ background: "transparent" }}
       aria-label="Animated 3D lattice of connected nodes representing systems scaling together"
     >

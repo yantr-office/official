@@ -153,16 +153,6 @@
   will-change: transform;
 }
 
-/* Flowing current along the neural-mind wires (SVG fallback) */
-@keyframes mind-flow {
-  to {
-    stroke-dashoffset: -16;
-  }
-}
-.mind-flow {
-  animation: mind-flow 1.1s linear infinite;
-}
-
 /* Respect reduced-motion for CSS animations */
 @media (prefers-reduced-motion: reduce) {
   *,

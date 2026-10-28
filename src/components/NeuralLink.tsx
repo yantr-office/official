@@ -1,7 +1,7 @@
 import { BrainCircuit, Zap, Workflow } from "lucide-react";
 import Reveal from "./Reveal";
 import SectionHeading from "./SectionHeading";
-import NeuralMind3D from "./NeuralMind3D";
+import BrainOrbs3D from "./BrainOrbs3D";
 import { GlowOrb } from "./Decorative";
 
 const SIGNALS = [
@@ -68,12 +68,12 @@ export default function NeuralLink() {
           </div>
         </div>
 
-        <Reveal delay={0.15} className="relative h-[300px] min-w-0 sm:h-[440px] lg:h-[560px]">
+        <Reveal delay={0.15} className="relative h-[440px] min-w-0 sm:h-[520px] lg:h-[620px]">
           <div className="absolute inset-0">
-            <NeuralMind3D />
+            <BrainOrbs3D />
           </div>
           <p className="absolute bottom-2 right-4 font-mono text-[0.62rem] uppercase tracking-[0.2em] text-mist/40">
-            neural mesh · live
+            one brain · nine solutions
           </p>
         </Reveal>
       </div>

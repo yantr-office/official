@@ -80,6 +80,71 @@ function fbm(x: number, y: number, z: number, octaves = 3): number {
   return sum / norm;
 }
 
+/** Create compact periodic surface maps for subtle fine relief and groove shading. */
+export function createBrainDetailMaps(): {
+  normal: THREE.DataTexture;
+  ao: THREE.DataTexture;
+} {
+  const width = 512;
+  const height = 256;
+  const tau = Math.PI * 2;
+  const reliefAt = (u: number, v: number) => {
+    const angle = u * tau;
+    const latitude = (v - 0.5) * Math.PI;
+    const warp = 3.1 * Math.sin(angle * 5 + latitude * 6);
+    const major = 1 - Math.abs(Math.sin(latitude * 42 + warp + angle * 2.4));
+    const minor =
+      1 -
+      Math.abs(
+        Math.sin(latitude * 73 + 1.25 * Math.sin(angle * 9 - latitude * 7) + angle * 5.2)
+      );
+    return Math.pow(major, 1.5) * 0.72 + Math.pow(minor, 1.25) * 0.28;
+  };
+  const normalData = new Uint8Array(width * height * 4);
+  const aoData = new Uint8Array(width * height * 4);
+  const du = 1 / width;
+  const dv = 1 / height;
+
+  for (let y = 0; y < height; y++) {
+    const v = (y + 0.5) / height;
+    for (let x = 0; x < width; x++) {
+      const u = (x + 0.5) / width;
+      const h = reliefAt(u, v);
+      const dx = (reliefAt(u + du, v) - reliefAt(u - du, v)) / (2 * du);
+      const dy =
+        (reliefAt(u, Math.min(1, v + dv)) - reliefAt(u, Math.max(0, v - dv))) /
+        (2 * dv);
+      const nx = -dx * 0.0026;
+      const ny = -dy * 0.0026;
+      const inverseLength = 1 / Math.sqrt(nx * nx + ny * ny + 1);
+      const offset = (y * width + x) * 4;
+
+      normalData[offset] = Math.round((nx * inverseLength * 0.5 + 0.5) * 255);
+      normalData[offset + 1] = Math.round((ny * inverseLength * 0.5 + 0.5) * 255);
+      normalData[offset + 2] = Math.round((inverseLength * 0.5 + 0.5) * 255);
+      normalData[offset + 3] = 255;
+
+      const occlusion = Math.round((0.72 + h * 0.28) * 255);
+      aoData[offset] = occlusion;
+      aoData[offset + 1] = occlusion;
+      aoData[offset + 2] = occlusion;
+      aoData[offset + 3] = 255;
+    }
+  }
+
+  const normal = new THREE.DataTexture(normalData, width, height, THREE.RGBAFormat);
+  normal.colorSpace = THREE.NoColorSpace;
+  normal.wrapS = THREE.RepeatWrapping;
+  normal.needsUpdate = true;
+
+  const ao = new THREE.DataTexture(aoData, width, height, THREE.RGBAFormat);
+  ao.colorSpace = THREE.NoColorSpace;
+  ao.wrapS = THREE.RepeatWrapping;
+  ao.needsUpdate = true;
+
+  return { normal, ao };
+}
+
 /**
  * Domain-warped ridged fold field in [0,1], ~1.0 on ridge crests.
  *
@@ -110,10 +175,10 @@ function foldField(x: number, y: number, z: number, warpAmt: number, ridgeFreq: 
 // light lavender, but the flanks drop to a saturated violet and the sulci to a
 // deep indigo so the folds keep real contrast under bloom + clearcoat instead
 // of washing out to a pale blob.
-const C_CREST = new THREE.Color("#d6ccf5");
-const C_MID = new THREE.Color("#6f5fc0");
-const C_SULCUS = new THREE.Color("#291c5e");
-const C_DEEP = new THREE.Color("#150d3c");
+const C_CREST = new THREE.Color("#d6d2df");
+const C_MID = new THREE.Color("#958da3");
+const C_SULCUS = new THREE.Color("#514a60");
+const C_DEEP = new THREE.Color("#302a39");
 
 const tmpColor = new THREE.Color();
 
@@ -244,9 +309,9 @@ export function buildHemisphere(side: 1 | -1): THREE.BufferGeometry {
     // identical (spec: "symmetrical across the two hemispheres, but not
     // identical").
     seed: side === 1 ? 0.0 : 13.7,
-    foldAmp: 0.155,
-    warpAmt: 0.5,
-    ridgeFreq: 3.4,
+    foldAmp: 0.09,
+    warpAmt: 0.72,
+    ridgeFreq: 8.2,
     // Inner face of each lobe is squeezed back to about ±0.06 so the two
     // hemispheres never cross the centre line — that gap is the fissure.
     wallX: 0.06,
@@ -269,6 +334,7 @@ export function buildHemisphere(side: 1 | -1): THREE.BufferGeometry {
   }
 
   geo.setAttribute("color", new THREE.BufferAttribute(colors, 3));
+  geo.setAttribute("uv2", geo.attributes.uv.clone());
   geo.computeVertexNormals();
   geo.computeBoundingSphere();
   return geo;
@@ -320,6 +386,7 @@ export function buildCerebellum(): THREE.BufferGeometry {
   }
 
   geo.setAttribute("color", new THREE.BufferAttribute(colors, 3));
+  geo.setAttribute("uv2", geo.attributes.uv.clone());
   geo.computeVertexNormals();
   geo.computeBoundingSphere();
   return geo;
@@ -352,6 +419,7 @@ export function buildBrainStem(): THREE.BufferGeometry {
     colors[i * 3 + 2] = tmpColor.b;
   }
   geo.setAttribute("color", new THREE.BufferAttribute(colors, 3));
+  geo.setAttribute("uv2", geo.attributes.uv.clone());
   geo.computeVertexNormals();
   geo.computeBoundingSphere();
   return geo;

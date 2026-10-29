@@ -129,11 +129,11 @@ export default async function SolutionPage({ params }: Props) {
           </div>
         </section>
 
-        {/* The other eight solutions */}
+        {/* The other solutions */}
         <section aria-label="Other solutions" className="relative overflow-hidden py-16 sm:py-20">
           <div className="mx-auto max-w-5xl px-6">
             <h2 className="font-mono text-[0.68rem] uppercase tracking-[0.25em] text-mist/50">
-              One brain · nine solutions
+              One brain · six solutions
             </h2>
             <ul className="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
               {others.map((other) => {

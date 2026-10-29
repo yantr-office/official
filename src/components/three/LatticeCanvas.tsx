@@ -1,12 +1,11 @@
 "use client";
 
-import { useEffect, useMemo, useRef, useState } from "react";
+import { useEffect, useMemo, useRef } from "react";
 import { Canvas, useFrame } from "@react-three/fiber";
 import { Points, PointMaterial, Sparkles, Float } from "@react-three/drei";
 import * as THREE from "three";
 import "@/lib/three-clock-patch";
 import { useReducedMotion } from "framer-motion";
-import StaticLattice from "../StaticLattice";
 
 /** Number of lattice nodes. Kept moderate — cheap instancing via Points. */
 const NODE_COUNT = 220;
@@ -156,7 +155,6 @@ function LatticeScene() {
       g.position.y = THREE.MathUtils.lerp(g.position.y, -progress * 1.4, 0.05);
     }
   });
-
   return (
     <group ref={group}>
       {/* Connecting wires */}
@@ -216,23 +214,10 @@ function LatticeScene() {
 
 /**
  * The hero's signature 3D element — "a growth lattice". Renders in a
- * transparent canvas so it layers over the section backdrop. On small
- * screens it swaps to the static SVG lattice so the WebGL cost never hits
- * mobile users. Mounted asynchronously via next/dynamic + Suspense.
+ * transparent canvas so it layers over the section backdrop. Mounted
+ * asynchronously via next/dynamic + Suspense.
  */
 export default function LatticeCanvas({ frameloop = "always" }: { frameloop?: "always" | "never" }) {
-  const [isMobile, setIsMobile] = useState(
-    () => typeof window !== "undefined" && window.matchMedia("(max-width: 767px)").matches
-  );
-
-  useEffect(() => {
-    const mq = window.matchMedia("(max-width: 767px)");
-    const update = () => setIsMobile(mq.matches);
-    mq.addEventListener("change", update);
-    return () => mq.removeEventListener("change", update);
-  }, []);
-
-  if (isMobile) return <StaticLattice />;
 
   return (
     <Canvas

@@ -3,16 +3,13 @@ import {
   Globe,
   Cloud,
   Palette,
-  ChartNoAxesCombined,
-  Megaphone,
-  ShieldCheck,
+  Layers,
   Workflow,
-  Compass,
   type LucideIcon,
 } from "lucide-react";
 
 /**
- * The nine solutions that hang off the "one brain" hero visual.
+ * The solutions that hang off the "one brain" hero visual.
  * Single source of truth: the 3D orbs, the visually-hidden link list,
  * and the /services/<slug> detail pages all read from this array.
  *
@@ -100,55 +97,20 @@ export const SOLUTIONS: Solution[] = [
     outcome: "Interfaces that cut support tickets and lift activation.",
   },
   {
-    title: "Data & Analytics",
-    icon: ChartNoAxesCombined,
-    color: "#22C55E",
-    url: "/services/data-analytics",
-    slug: "data-analytics",
-    tagline: "One version of the truth, live on every screen.",
+    title: "SaaS Products",
+    icon: Layers,
+    color: "#60A5FA",
+    url: "/services/saas-products",
+    slug: "saas-products",
+    tagline: "Owned products, built to be used and loved.",
     description:
-      "Pipelines, warehouses and dashboards that turn scattered data into decisions. We instrument what matters, model it cleanly and put it in front of the people who act on it — in real time.",
+      "Yantr's own suite of scalable, subscription-based software products for modern businesses — built, maintained and continuously improved by us. Subscribe and get software that is always current and always getting better.",
     capabilities: [
-      "Data pipelines, warehousing & modeling",
-      "BI dashboards & self-serve reporting",
-      "Event tracking & product analytics",
-      "Forecasting and anomaly detection",
+      "Subscription-based business products",
+      "Continuous feature delivery",
+      "Hosted, maintained & upgraded by Yantr",
     ],
-    outcome: "Decisions made in minutes instead of next month's report.",
-  },
-  {
-    title: "Digital Marketing",
-    icon: Megaphone,
-    color: "#FB7185",
-    url: "/services/digital-marketing",
-    slug: "digital-marketing",
-    tagline: "Demand engineered, not guessed at.",
-    description:
-      "Performance marketing that ties spend to revenue: search, paid social, content and lifecycle campaigns instrumented end-to-end so you always know which rupee produced which result.",
-    capabilities: [
-      "SEO, content & technical audits",
-      "Paid search and social campaigns",
-      "Conversion rate optimization",
-      "Marketing analytics & attribution",
-    ],
-    outcome: "Qualified pipeline you can attribute, not vanity traffic.",
-  },
-  {
-    title: "Cyber Security",
-    icon: ShieldCheck,
-    color: "#3B82F6",
-    url: "/services/cyber-security",
-    slug: "cyber-security",
-    tagline: "Hardened by design, audited on schedule.",
-    description:
-      "Practical security for growing companies: threat modelling, penetration testing, secure SDLC and compliance readiness — proportionate to your risk, documented for your auditors.",
-    capabilities: [
-      "Security reviews, threat modelling & pentests",
-      "Secure SDLC, secrets & dependency hygiene",
-      "IAM, network and cloud hardening",
-      "SOC 2 / ISO 27001 readiness support",
-    ],
-    outcome: "Fewer openings, faster audits, no headline breaches.",
+    outcome: "Modern tools without the cost of building and running them yourself.",
   },
   {
     title: "Business Automation",
@@ -166,23 +128,6 @@ export const SOLUTIONS: Solution[] = [
       "Human-in-the-loop approval controls",
     ],
     outcome: "Weeks of manual effort returned to the team every month.",
-  },
-  {
-    title: "Consulting",
-    icon: Compass,
-    color: "#1E3A8A",
-    url: "/services/consulting",
-    slug: "consulting",
-    tagline: "Architecture, audits and roadmaps that hold up.",
-    description:
-      "Senior technical leadership on demand: stack audits, architecture reviews, build-vs-buy calls and delivery roadmaps — honest recommendations with a plan your team can actually execute.",
-    capabilities: [
-      "Technical & stack audits",
-      "Solution architecture and design reviews",
-      "Build-vs-buy and vendor selection",
-      "Delivery roadmaps & team enablement",
-    ],
-    outcome: "A clear, costed plan — and a team that knows how to run it.",
   },
 ];
 

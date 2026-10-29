@@ -7,9 +7,8 @@ import { SOLUTIONS } from "@/lib/solutions";
 import { SceneBoundary, useSceneVisibility } from "@/lib/useSceneVisibility";
 
 /**
- * Code-split wrapper for the "one brain, nine solutions" scene. The heavy
- * WebGL module loads lazily behind a static SVG placeholder; phones get a
- * lite scene (3×3 orb grid, capped DPR, reduced bloom) and users who ask
+ * Code-split wrapper for the "one brain, solutions" scene. The heavy
+ * WebGL module loads lazily behind a static SVG placeholder; users who ask
  * for reduced motion get a still composition with no pulses.
  *
  * Cost control: the canvas only mounts once the section is about to enter
@@ -17,7 +16,7 @@ import { SceneBoundary, useSceneVisibility } from "@/lib/useSceneVisibility";
  * section is off-screen — so no GPU work happens while you read other
  * parts of the page.
  *
- * The hidden link list mirrors every orb as a real <a href>, so the nine
+ * The hidden link list mirrors every orb as a real <a href>, so the solution
  * services stay reachable by keyboard, screen readers and crawlers.
  */
 const BrainOrbsCanvas = dynamic(() => import("@/components/three/BrainOrbsCanvas"), {
@@ -26,7 +25,6 @@ const BrainOrbsCanvas = dynamic(() => import("@/components/three/BrainOrbsCanvas
 });
 
 export default function BrainOrbs3D({ className = "" }: { className?: string }) {
-  const [compact, setCompact] = useState(false);
   const [reduce, setReduce] = useState(false);
   const [failed, setFailed] = useState(false);
   const [containerRef, { near, active }] = useSceneVisibility<HTMLDivElement>();
@@ -47,17 +45,11 @@ export default function BrainOrbs3D({ className = "" }: { className?: string }) 
   }, []);
 
   useEffect(() => {
-    const size = window.matchMedia("(max-width: 767px)");
     const motion = window.matchMedia("(prefers-reduced-motion: reduce)");
-    const sync = () => {
-      setCompact(size.matches);
-      setReduce(motion.matches);
-    };
+    const sync = () => setReduce(motion.matches);
     sync();
-    size.addEventListener("change", sync);
     motion.addEventListener("change", sync);
     return () => {
-      size.removeEventListener("change", sync);
       motion.removeEventListener("change", sync);
     };
   }, []);
@@ -82,14 +74,14 @@ export default function BrainOrbs3D({ className = "" }: { className?: string }) 
         <SceneBoundary fallback={<StaticBrainOrbs />}>
           <BrainOrbsCanvas
             reduce={reduce}
-            compact={compact}
+            compact={false}
             frameloop={active ? "always" : "never"}
             onFailed={() => setFailed(true)}
           />
         </SceneBoundary>
       )}
 
-      <nav aria-label="Our nine solutions" className="absolute left-0 top-0">
+      <nav aria-label={`Our ${SOLUTIONS.length} solutions`} className="absolute left-0 top-0">
         <ul className="m-0 list-none p-0">
           {SOLUTIONS.map((solution) => (
             <li key={solution.slug} className="m-0 p-0">

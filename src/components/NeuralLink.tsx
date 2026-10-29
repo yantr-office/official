@@ -3,6 +3,7 @@ import Reveal from "./Reveal";
 import SectionHeading from "./SectionHeading";
 import BrainOrbs3D from "./BrainOrbs3D";
 import { GlowOrb } from "./Decorative";
+import { SOLUTIONS } from "@/lib/solutions";
 
 const SIGNALS = [
   {
@@ -69,11 +70,11 @@ export default function NeuralLink() {
         </div>
 
         <Reveal delay={0.15} className="relative h-[440px] min-w-0 sm:h-[520px] lg:h-[620px]">
-          <div className="absolute inset-0">
+          <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_52%_38%,rgba(218,229,245,0.58),rgba(245,248,253,0.18)_48%,transparent_76%)]">
             <BrainOrbs3D />
           </div>
           <p className="absolute bottom-2 right-4 font-mono text-[0.62rem] uppercase tracking-[0.2em] text-mist/40">
-            one brain · nine solutions
+            one brain · {SOLUTIONS.length} solutions
           </p>
         </Reveal>
       </div>

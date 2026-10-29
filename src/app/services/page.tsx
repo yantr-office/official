@@ -8,7 +8,7 @@ import { SOLUTIONS } from "@/lib/solutions";
 export const metadata: Metadata = {
   title: "Solutions",
   description:
-    "Nine solutions from one brain — AI, web, cloud, UI/UX, data, marketing, security, automation and consulting.",
+    "Six solutions from one brain — AI, web, cloud, UI/UX, SaaS and automation.",
 };
 
 export default function ServicesIndex() {
@@ -34,7 +34,7 @@ export default function ServicesIndex() {
 
             <h1 className="mt-8 font-display text-4xl font-bold leading-[1.05] tracking-tight text-mist sm:text-6xl">
               One brain.{" "}
-              <span className="text-gradient-electric">Nine solutions.</span>
+              <span className="text-gradient-electric">Six solutions.</span>
             </h1>
             <p className="mt-5 max-w-2xl text-base leading-relaxed text-mist/65 sm:text-lg">
               Every service below plugs into the same engineering team — pick the

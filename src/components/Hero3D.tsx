@@ -9,7 +9,7 @@ import { SceneBoundary, useSceneVisibility } from "@/lib/useSceneVisibility";
  * WebGL module (three.js / react-three-fiber) is loaded lazily once the
  * hero nears the viewport; the canvas pauses its frameloop whenever the
  * hero is scrolled out of view so it never burns GPU while you read the
- * rest of the page. On small screens it swaps to a static lattice SVG.
+ * rest of the page.
  */
 const LatticeCanvas = dynamic(() => import("@/components/three/LatticeCanvas"), {
   ssr: false,

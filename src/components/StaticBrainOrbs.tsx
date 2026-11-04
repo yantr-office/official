@@ -65,7 +65,7 @@ export default function StaticBrainOrbs() {
       <ellipse cx="320" cy="233" rx="100" ry="10" fill="none" stroke="#93add3" strokeWidth="1.5" opacity="0.72" />
 
       {/* Posterior cerebellum and brain stem. */}
-      <g fill="url(#sbo-brain)" stroke="#928b9f" strokeWidth="1.2">
+      <g fill="none" stroke="#928b9f" strokeWidth="1.2">
         <path d="M286 188 Q320 177 354 188 Q369 202 354 216 Q340 226 320 220 Q300 226 286 216 Q271 202 286 188Z" />
         <path d="M309 213 Q320 207 331 213 L328 239 Q320 247 312 239Z" />
       </g>
@@ -76,7 +76,7 @@ export default function StaticBrainOrbs() {
       </g>
 
       {/* Two soft-satin hemispheres with a narrow illuminated fissure. */}
-      <g fill="url(#sbo-brain)" stroke="#8e8999" strokeWidth="1.4">
+      <g fill="none" stroke="#8e8999" strokeWidth="1.4">
         <path d="M317 121 C304 112 287 112 276 120 C267 119 257 126 254 136 C243 143 242 158 249 168 C242 181 250 194 263 198 C273 210 291 211 303 203 C312 200 318 190 318 178 Z" />
         <path d="M323 121 C336 112 353 112 364 120 C373 119 383 126 386 136 C397 143 398 158 391 168 C398 181 390 194 377 198 C367 210 349 211 337 203 C328 200 322 190 322 178 Z" />
       </g>
@@ -111,8 +111,8 @@ export default function StaticBrainOrbs() {
       {/* service orbs */}
       {ORBS.map((orb) => (
         <g key={`o-${orb.x}-${orb.y}`}>
-          <circle cx={orb.x} cy={orb.y} r="21" fill="#ffffff" fillOpacity="0.7" stroke={orb.color} strokeOpacity="0.8" strokeWidth="2.5" />
-          <circle cx={orb.x} cy={orb.y} r="8" fill={orb.color} fillOpacity="0.74" />
+          <circle cx={orb.x} cy={orb.y} r="21" fill="none" stroke={orb.color} strokeWidth="2.5" />
+          <circle cx={orb.x} cy={orb.y} r="8" fill="none" stroke={orb.color} strokeWidth="2" />
         </g>
       ))}
     </svg>

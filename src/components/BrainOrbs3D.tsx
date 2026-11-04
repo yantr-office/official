@@ -5,6 +5,7 @@ import dynamic from "next/dynamic";
 import StaticBrainOrbs from "./StaticBrainOrbs";
 import { SOLUTIONS } from "@/lib/solutions";
 import { SceneBoundary, useSceneVisibility } from "@/lib/useSceneVisibility";
+import { useTheme } from "@/components/ThemeProvider";
 
 /**
  * Code-split wrapper for the "one brain, solutions" scene. The heavy
@@ -28,6 +29,7 @@ export default function BrainOrbs3D({ className = "" }: { className?: string }) 
   const [reduce, setReduce] = useState(false);
   const [failed, setFailed] = useState(false);
   const [containerRef, { near, active }] = useSceneVisibility<HTMLDivElement>();
+  const { theme } = useTheme();
 
   // Warm the heavy three.js chunk while the browser is idle, so the first
   // scroll toward this section doesn't pay for download/parse/compile.
@@ -77,6 +79,7 @@ export default function BrainOrbs3D({ className = "" }: { className?: string }) 
             compact={false}
             frameloop={active ? "always" : "never"}
             onFailed={() => setFailed(true)}
+            theme={theme}
           />
         </SceneBoundary>
       )}

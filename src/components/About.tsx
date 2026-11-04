@@ -4,8 +4,8 @@ import { WireShape } from "./Decorative";
 
 export default function About() {
   return (
-    <section id="about" className="relative scroll-mt-24 overflow-hidden py-24 sm:py-32">
-      <div className="mx-auto grid max-w-6xl items-center gap-12 px-6 lg:grid-cols-[0.9fr_1.1fr]">
+    <section id="about" className="relative scroll-mt-24 overflow-hidden py-16 sm:py-32">
+      <div className="mx-auto grid max-w-6xl items-center gap-8 px-6 lg:grid-cols-[0.9fr_1.1fr] lg:gap-12">
         <Reveal className="relative order-last flex justify-center lg:order-first">
           <div className="relative h-72 w-72 sm:h-80 sm:w-80">
             <WireShape variant="orb" color="electric" className="h-full w-full animate-float-slow" />

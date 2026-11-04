@@ -4,7 +4,7 @@ import { GlowOrb, GridBackdrop, WireShape } from "./Decorative";
 
 export default function CtaBand() {
   return (
-    <section id="cta" className="relative overflow-hidden py-24 sm:py-32">
+    <section id="cta" className="relative overflow-hidden py-16 sm:py-32">
       <GridBackdrop />
       <GlowOrb color="electric" className="left-1/2 top-1/2 h-[520px] w-[520px] -translate-x-1/2 -translate-y-1/2" opacity={0.2} />
       <GlowOrb color="ember" className="-left-24 bottom-0 h-72 w-72" opacity={0.12} />

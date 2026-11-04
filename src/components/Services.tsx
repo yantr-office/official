@@ -3,6 +3,7 @@ import { ArrowUpRight } from "lucide-react";
 import Reveal from "./Reveal";
 import SectionHeading from "./SectionHeading";
 import { GlowOrb, WireShape } from "./Decorative";
+import MobileCarousel from "./MobileCarousel";
 import { SERVICES, UMBRELLA_COPY, type Service } from "@/lib/site";
 
 function ServiceIcon({ icon: Icon, tone }: { icon: LucideIcon; tone: "electric" | "tech" | "ember" }) {
@@ -13,7 +14,7 @@ function ServiceIcon({ icon: Icon, tone }: { icon: LucideIcon; tone: "electric" 
   };
   return (
     <span
-      className={`inline-flex h-12 w-12 items-center justify-center rounded-xl border ${tones[tone]}`}
+      className={`inline-flex h-10 w-10 items-center justify-center rounded-xl border ${tones[tone]}`}
     >
       <Icon className="h-6 w-6" aria-hidden="true" />
     </span>
@@ -23,8 +24,8 @@ function ServiceIcon({ icon: Icon, tone }: { icon: LucideIcon; tone: "electric" 
 function Deliverables({ items }: { items: string[] }) {
   return (
     <ul className="flex flex-col gap-2">
-      {items.map((item) => (
-        <li key={item} className="flex items-start gap-2.5 text-sm text-mist/65">
+      {items.map((item, i) => (
+        <li key={item} className={`flex items-start gap-2.5 text-sm text-mist/65 ${i >= 3 ? "hidden md:flex" : ""}`}>
           <span className="mt-[7px] inline-block h-1.5 w-1.5 shrink-0 rounded-full bg-tech" aria-hidden="true" />
           {item}
         </li>
@@ -37,7 +38,7 @@ function ServiceCard({ service, index, tone }: { service: Service; index: number
   return (
     <Reveal
       delay={index % 3 * 0.08}
-      className="group relative flex h-full flex-col gap-5 overflow-hidden rounded-2xl border border-slate-900/10 bg-surface/60 p-7 transition-all duration-300 hover:-translate-y-1 hover:border-electric/40 hover:shadow-card"
+      className="group relative flex h-auto flex-col gap-4 overflow-hidden rounded-2xl border border-slate-900/10 bg-surface/60 p-4 transition-all duration-300 hover:-translate-y-1 hover:border-electric/40 hover:shadow-card"
     >
       <div className="pointer-events-none absolute inset-0 opacity-0 transition-opacity duration-500 group-hover:opacity-100">
         <div className="absolute -right-10 -top-10 h-40 w-40 rounded-full bg-electric/20 blur-3xl" />
@@ -49,11 +50,11 @@ function ServiceCard({ service, index, tone }: { service: Service; index: number
       </div>
 
       <div className="flex flex-col gap-2">
-        <h3 className="font-display text-xl font-bold tracking-tight text-mist">{service.title}</h3>
-        <p className="font-mono text-[0.7rem] uppercase tracking-[0.18em] text-tech/90">{service.tagline}</p>
+        <h3 className="font-display text-lg font-bold tracking-tight text-mist">{service.title}</h3>
+        <p className="line-clamp-2 font-mono text-[0.7rem] uppercase tracking-[0.18em] text-tech/90">{service.tagline}</p>
       </div>
 
-      <p className="text-sm leading-relaxed text-mist/65">{service.description}</p>
+      <p className="line-clamp-3 text-sm leading-relaxed text-mist/65">{service.description}</p>
 
       <Deliverables items={service.deliverables} />
 
@@ -71,7 +72,7 @@ export default function Services() {
   const tones: ("electric" | "tech" | "ember")[] = ["electric", "tech", "ember"];
 
   return (
-    <section id="services" className="relative scroll-mt-24 overflow-hidden py-24 sm:py-32">
+    <section id="services" className="relative scroll-mt-24 overflow-hidden py-16 sm:py-32">
       <GlowOrb color="electric" className="-left-52 top-24 h-[520px] w-[520px]" opacity={0.14} />
       <GlowOrb color="tech" className="-right-40 top-1/2 h-[460px] w-[460px]" opacity={0.09} />
 
@@ -87,7 +88,7 @@ export default function Services() {
           sub={UMBRELLA_COPY}
         />
 
-        <div className="mt-14 flex flex-col gap-6">
+        <div className="mt-6 flex flex-col gap-6">
           {/* Featured / umbrella card */}
           <Reveal>
             <article className="group relative overflow-hidden rounded-3xl border border-slate-900/10 bg-surface/70 p-8 transition-colors duration-300 hover:border-electric/40 sm:p-10">
@@ -139,11 +140,16 @@ export default function Services() {
           </Reveal>
 
           {/* The remaining six */}
-          <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
+          <MobileCarousel
+            ariaLabel="More services"
+            className="items-start md:items-stretch md:grid md:grid-cols-2 md:overflow-visible md:snap-none lg:grid-cols-3"
+          >
             {rest.map((service, i) => (
-              <ServiceCard key={service.slug} service={service} index={i} tone={tones[i % tones.length]} />
+              <div key={service.slug} className="h-full w-[85%] shrink-0 snap-start sm:w-[70%] md:w-auto">
+                <ServiceCard service={service} index={i} tone={tones[i % tones.length]} />
+              </div>
             ))}
-          </div>
+          </MobileCarousel>
         </div>
       </div>
     </section>

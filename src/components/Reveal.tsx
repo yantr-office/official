@@ -20,7 +20,7 @@ export default function Reveal({
   children,
   className,
   delay = 0,
-  y = 28,
+  y = 16,
 }: RevealProps) {
   const reduce = useReducedMotion();
 

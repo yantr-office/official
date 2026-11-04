@@ -10,16 +10,16 @@ export default function Hero() {
       <GlowOrb color="electric" className="-top-40 left-1/2 h-[560px] w-[560px] -translate-x-1/2" opacity={0.16} />
       <GlowOrb color="tech" className="top-1/3 -right-40 h-[420px] w-[420px]" opacity={0.1} />
 
-      <div className="relative mx-auto grid max-w-6xl items-center gap-10 px-6 pb-16 pt-32 sm:pt-36 lg:grid-cols-[1.05fr_0.95fr] lg:gap-6 lg:pb-24 lg:pt-44">
+      <div className="relative mx-auto grid max-w-6xl items-center gap-6 px-6 pb-16 pt-20 sm:pt-36 lg:grid-cols-[1.05fr_0.95fr] lg:gap-6 lg:pb-24 lg:pt-44">
         {/* Copy column */}
-        <div className="flex flex-col items-start gap-7">
+        <div className="flex flex-col items-start gap-5">
           <Reveal>
             <p className="inline-flex items-center gap-2.5 rounded-full border border-slate-900/10 bg-surface px-4 py-1.5 font-mono text-[0.68rem] uppercase tracking-[0.25em] text-mist/70">
               <span className="relative flex h-2 w-2">
                 <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-tech opacity-70" />
                 <span className="relative inline-flex h-2 w-2 rounded-full bg-tech" />
               </span>
-              Yantr · India
+              Yantr — India
             </p>
           </Reveal>
 
@@ -38,7 +38,7 @@ export default function Hero() {
             </p>
           </Reveal>
 
-          <Reveal delay={0.24} className="flex flex-wrap items-center gap-4">
+          <Reveal delay={0.24} className="flex flex-wrap items-center gap-3">
             <a
               href="#contact"
               className="group inline-flex items-center gap-2 rounded-full bg-ember px-7 py-3.5 text-sm font-semibold text-ink transition-all hover:shadow-glow-ember hover:brightness-110"
@@ -56,7 +56,7 @@ export default function Hero() {
 
           <Reveal delay={0.32}>
             <p className="font-mono text-[0.68rem] uppercase tracking-[0.22em] text-tech/80">
-              custom software · AI · cloud · SaaS · web
+              custom software — AI — cloud — SaaS — web
             </p>
           </Reveal>
         </div>
@@ -67,7 +67,7 @@ export default function Hero() {
             <Hero3D />
           </div>
           <p className="absolute bottom-2 right-4 font-mono text-[0.62rem] uppercase tracking-[0.2em] text-mist/40">
-            growth lattice · live
+            growth lattice — live
           </p>
         </Reveal>
       </div>

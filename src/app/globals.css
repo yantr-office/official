@@ -21,12 +21,25 @@
   --animate-float-med: float-med 7s ease-in-out infinite;
   --animate-spin-slower: spin 36s linear infinite;
   --animate-pulse-dot: pulse-dot 2.4s ease-in-out infinite;
+  --animate-nav-drop: nav-drop 0.6s ease-out both;
+  --animate-nav-menu: nav-menu 0.35s cubic-bezier(0.22, 1, 0.36, 1) both;
 
   --shadow-glow-electric: 0 0 40px -6px rgba(0, 82, 204, 0.35);
   --shadow-glow-ember: 0 0 42px -8px rgba(0, 82, 204, 0.35);
   --shadow-card: 0 20px 60px -20px rgba(9, 30, 66, 0.25);
 }
 
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --color-ink: #0d1117;
+  --color-surface: #151a23;
+  --color-electric: #4c8dff;
+  --color-ember: #4c8dff;
+  --color-tech: #60a5fa;
+  --color-mist: #e6edf3;
+  --color-subtle: #9fb0c3;
+  --color-line: #2a3340;
+}
 @keyframes float-slow {
   0%,
   100% {
@@ -57,6 +70,26 @@
   }
 }
 
+@keyframes nav-drop {
+  from {
+    transform: translateY(-100%);
+    opacity: 0;
+  }
+  to {
+    transform: translateY(0);
+    opacity: 1;
+  }
+}
+@keyframes nav-menu {
+  from {
+    opacity: 0;
+    transform: translateY(-12px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
 @keyframes marquee {
   from {
     transform: translateX(0);
@@ -77,6 +110,7 @@
   }
 
   html {
+    font-size: 17px;
     scroll-padding-top: 7rem;
   }
 
@@ -88,9 +122,31 @@
 
   body {
     @apply bg-ink text-mist font-sans;
+    font-size: 0.9375rem;
+    line-height: 1.55;
     text-rendering: optimizeLegibility;
     overflow-x: hidden;
+    padding-bottom: env(safe-area-inset-bottom);
     -webkit-tap-highlight-color: transparent;
+  }
+
+  h1 {
+    font-size: clamp(2rem, 8vw, 4.5rem);
+    line-height: 1.1;
+    letter-spacing: -0.02em;
+  }
+
+  h2 {
+    font-size: clamp(1.625rem, 6vw, 3rem);
+    line-height: 1.15;
+  }
+
+  h3 {
+    font-size: clamp(1.125rem, 4.5vw, 1.5rem);
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    font-weight: 700;
   }
 
   ::selection {
@@ -121,6 +177,15 @@
 }
 
 /* ── Utilities ────────────────────────────────────────── */
+.no-scrollbar {
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
 @utility bg-grid {
   background-image: linear-gradient(rgb(23 43 77 / 0.06) 1px, transparent 1px),
     linear-gradient(90deg, rgb(23 43 77 / 0.06) 1px, transparent 1px);

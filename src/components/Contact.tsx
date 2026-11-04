@@ -42,7 +42,7 @@ export default function Contact() {
   }
 
   return (
-    <section id="contact" className="relative scroll-mt-24 overflow-hidden py-24 sm:py-32">
+    <section id="contact" className="relative scroll-mt-24 overflow-hidden py-16 sm:py-32">
       <GlowOrb color="electric" className="-left-40 top-16 h-[460px] w-[460px]" opacity={0.14} />
       <GlowOrb color="ember" className="-right-32 bottom-10 h-80 w-80" opacity={0.1} />
 

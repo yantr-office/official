@@ -1,16 +1,19 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import { useTheme } from "@/components/ThemeProvider";
 import Link from "next/link";
-import { Menu, X, ArrowUpRight } from "lucide-react";
+import { Menu, X, ArrowUpRight, Sun, Moon } from "lucide-react";
 import Logo from "./Logo";
 import { NAV_LINKS } from "@/lib/site";
 
 export default function Navbar() {
   const [scrolled, setScrolled] = useState(false);
   const [open, setOpen] = useState(false);
+  const { theme, setTheme } = useTheme();
+  const isDark = theme === "dark";
 
-  // rAF-throttled scroll listener — one state write per frame max, so the
+  // rAF-throttled scroll listener â€” one state write per frame max, so the
   // header blur never causes scroll jank.
   useEffect(() => {
     let ticking = false;
@@ -42,7 +45,7 @@ export default function Navbar() {
 
   return (
     <header
-      className={`fixed inset-x-0 top-0 z-50 transition-all duration-300 ${
+      className={`fixed inset-x-0 top-0 z-50 transition-all duration-300 animate-nav-drop ${
         scrolled || open
           ? "border-b border-slate-900/10 bg-ink/80 shadow-[0_8px_30px_-12px_rgba(9,30,66,0.25)] backdrop-blur-xl"
           : "border-b border-transparent bg-transparent"
@@ -65,6 +68,17 @@ export default function Navbar() {
           ))}
         </nav>
 
+        <div className="flex items-center gap-3">
+          <button
+            type="button"
+            onClick={() => setTheme(isDark ? "light" : "dark")}
+            className="inline-flex h-11 w-11 items-center justify-center rounded-lg text-mist transition-transform duration-200"
+            aria-label={isDark ? "Switch to white theme" : "Switch to black theme"}
+          >
+            {isDark ? <Sun className="h-5 w-5" /> : <Moon className="h-5 w-5" />}
+          </button>
+        </div>
+
         <div className="hidden md:block">
           <Link
             href="/#contact"
@@ -77,7 +91,7 @@ export default function Navbar() {
 
         <button
           type="button"
-          className="inline-flex h-10 w-10 items-center justify-center rounded-lg text-mist md:hidden"
+          className="inline-flex h-11 w-11 items-center justify-center rounded-lg text-mist md:hidden"
           onClick={() => setOpen((v) => !v)}
           aria-expanded={open}
           aria-label={open ? "Close menu" : "Open menu"}
@@ -90,15 +104,16 @@ export default function Navbar() {
       {open && (
         <nav
           aria-label="Mobile"
-          className="max-h-[70dvh] overflow-y-auto border-t border-slate-900/10 bg-ink/95 px-6 pb-8 pt-4 backdrop-blur-xl md:hidden"
+          className="max-h-[70dvh] overflow-y-auto border-t border-slate-900/10 bg-ink/95 px-6 pb-8 pt-4 backdrop-blur-xl md:hidden animate-nav-menu"
         >
           <ul className="flex flex-col gap-1">
-            {NAV_LINKS.map((link) => (
+            {NAV_LINKS.map((link, i) => (
               <li key={link.href}>
                 <Link
                   href={`/${link.href}`}
                   onClick={() => setOpen(false)}
-                  className="block rounded-lg px-3 py-3 text-base font-medium text-mist/80 transition-colors hover:bg-[#0052CC]/5 hover:text-mist"
+                  className="block rounded-lg px-3 py-3 text-base font-medium text-mist/80 transition-colors hover:bg-[#0052CC]/5 hover:text-mist animate-nav-menu"
+                  style={{ animationDelay: `${140 + i * 50}ms` }}
                 >
                   {link.label}
                 </Link>
@@ -108,7 +123,8 @@ export default function Navbar() {
           <Link
             href="/#contact"
             onClick={() => setOpen(false)}
-            className="mt-4 inline-flex w-full items-center justify-center gap-1.5 rounded-full bg-ember px-5 py-3 text-sm font-semibold text-ink"
+            className="mt-4 inline-flex w-full items-center justify-center gap-1.5 rounded-full bg-ember px-5 py-3 text-sm font-semibold text-ink animate-nav-menu"
+            style={{ animationDelay: `${140 + NAV_LINKS.length * 50}ms` }}
           >
             Let&apos;s Build
             <ArrowUpRight className="h-4 w-4" />

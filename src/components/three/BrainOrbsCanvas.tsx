@@ -17,6 +17,7 @@ import { Environment, Html, Lightformer, useGLTF } from "@react-three/drei";
 import { useRouter } from "next/navigation";
 import * as THREE from "three";
 import { SOLUTIONS } from "@/lib/solutions";
+import type { Theme } from "@/components/ThemeProvider";
 import {
   createBrainAnchors,
   createWireRoutes,
@@ -153,7 +154,6 @@ function updateCablePulse(cable: Cable, time: number, reduced: boolean) {
 function Orb({
   index,
   position,
-  hovered,
   ready,
   rippleRef,
   iconElementRef,
@@ -163,7 +163,6 @@ function Orb({
 }: {
   index: number;
   position: THREE.Vector3;
-  hovered: boolean;
   ready: boolean;
   rippleRef: RefObject<RippleState | null>;
   iconElementRef: RefCallback<HTMLSpanElement>;
@@ -237,17 +236,6 @@ function Orb({
         <meshBasicMaterial color={color} toneMapped={false} />
       </mesh>
 
-      {/* Glowing core */}
-      <mesh scale={[1, 1, 0.62]}>
-        <sphereGeometry args={[ORB_R * 0.6, 24, 18]} />
-        <meshBasicMaterial
-          color={color}
-          toneMapped={false}
-          transparent
-          opacity={hovered ? 1 : 0.85}
-        />
-      </mesh>
-
       {/* Click ripple */}
       <mesh ref={rippleMesh} visible={false} scale={0}>
         <torusGeometry args={[ORB_R, 0.025, 8, 40]} />
@@ -270,13 +258,16 @@ function Orb({
         >
           <span
             ref={iconElementRef}
-            className="block h-6 w-6"
+            className="block h-7 w-7"
             data-node-icon-index={index}
           >
             <Icon
               aria-hidden="true"
-              className="h-6 w-6"
+              className="h-7 w-7"
+              fill="none"
               strokeWidth={1.75}
+              strokeLinecap="round"
+              strokeLinejoin="round"
               style={{ color, filter: `drop-shadow(0 0 7px ${color})` }}
             />
           </span>
@@ -290,6 +281,7 @@ function Orb({
 function Scene({
   reduce,
   compact,
+  theme,
   hovered,
   setHovered,
   ready,
@@ -298,6 +290,7 @@ function Scene({
 }: {
   reduce: boolean;
   compact: boolean;
+  theme: Theme;
   hovered: number | null;
   setHovered: (i: number | null) => void;
   ready: boolean;
@@ -311,6 +304,7 @@ function Scene({
   const shimmerLight = useRef<THREE.PointLight>(null);
   const fissureTime = useRef({ value: 0 });
   const { camera, gl, size, invalidate } = useThree();
+  const isLight = theme === "light";
 
   const positions = useMemo(() => (compact ? gridPositions() : fanPositions()), [compact]);
 
@@ -346,7 +340,8 @@ function Scene({
       sheen: 0.14,
       sheenColor: new THREE.Color("#ddd6ee"),
       sheenRoughness: 0.65,
-      envMapIntensity: 0.58,
+      envMapIntensity: isLight ? 0.3 : 0.58,
+      wireframe: true,
     });
     m.onBeforeCompile = (shader) => {
       shader.uniforms.uTime = fissureTime.current;
@@ -376,7 +371,7 @@ function Scene({
         );
     };
     return m;
-  }, []);
+  }, [isLight]);
 
   // Fresnel rim — the dome silhouette, guaranteed to read on the white page
   // even where transmission is switched off on weaker GPUs. The rim intensity
@@ -432,6 +427,9 @@ function Scene({
 
     sceneRoot.updateMatrixWorld(true);
     const canvasRect = gl.domElement.getBoundingClientRect();
+    if (canvasRect.width <= 0 || canvasRect.height <= 0) {
+      return;
+    }
     const endpoints: THREE.Vector3[] = [];
 
     for (let index = 0; index < positions.length; index++) {
@@ -676,6 +674,7 @@ function Scene({
           geometry={cable.geometry}
           material={cable.material}
           frustumCulled={false}
+          raycast={() => null}
           renderOrder={2}
         />
       ))}
@@ -686,7 +685,6 @@ function Scene({
           key={`orb-${i}`}
           index={i}
           position={pos}
-          hovered={hovered === i}
           ready={ready}
           rippleRef={rippleRef}
           iconElementRef={(element) => {
@@ -726,6 +724,7 @@ export default function BrainOrbsCanvas({
   compact,
   frameloop = "always",
   onFailed,
+  theme,
 }: {
   reduce: boolean;
   compact: boolean;
@@ -733,9 +732,20 @@ export default function BrainOrbsCanvas({
   frameloop?: "always" | "never";
   /** Called if the WebGL context is lost so the caller can show a fallback. */
   onFailed?: () => void;
+  theme: Theme;
 }) {
   const [hovered, setHovered] = useState<number | null>(null);
   const [iconsIn, setIconsIn] = useState(false);
+
+  const isLight = theme === "light";
+  const [mobile, setMobile] = useState(false);
+  useEffect(() => {
+    const media = window.matchMedia("(max-width: 767px)");
+    const update = () => setMobile(media.matches);
+    update();
+    media.addEventListener("change", update);
+    return () => media.removeEventListener("change", update);
+  }, []);
   const rippleRef = useRef<RippleState | null>(null);
   const navTimer = useRef<number | null>(null);
   const lastNav = useRef(0);
@@ -780,7 +790,7 @@ export default function BrainOrbsCanvas({
   return (
     <Canvas
       frameloop={frameloop}
-      dpr={[1, 1.5]}
+      dpr={mobile ? 1 : [1, 1.5]}
       camera={compact ? { position: [0, -0.2, 7.5], fov: 42 } : { position: [0, 0.1, 7.4], fov: 42 }}
       gl={{ antialias: false, alpha: true, powerPreference: "default" }}
       style={{ background: "transparent" }}
@@ -798,33 +808,34 @@ export default function BrainOrbsCanvas({
       }}
       aria-label={`3D visualization of a glowing brain in a glass dome with ${SOLUTIONS.length} fiber-optic cables connected to service orbs`}
     >
-      <ambientLight intensity={0.55} />
-      <directionalLight position={[4, 6, 5]} intensity={1.25} />
-      <directionalLight position={[-5, -2, 4]} intensity={0.55} color="#cfe0ff" />
+      <ambientLight intensity={isLight ? 0.18 : 0.55} />
+      <directionalLight position={[4, 6, 5]} intensity={isLight ? 0.45 : 1.25} />
+      <directionalLight position={[-5, -2, 4]} intensity={isLight ? 0.2 : 0.55} color="#cfe0ff" />
 
       {/* Local studio environment (no network fetch) for glossy reflections */}
       <Environment resolution={128} frames={1}>
-        <color attach="background" args={["#dbe4f7"]} />
-        <Lightformer intensity={1.5} position={[0, 5, -9]} scale={[12, 12, 1]} />
+        <color attach="background" args={[isLight ? "#ffffff" : "#dbe4f7"]} />
+        <Lightformer intensity={isLight ? 0.5 : 1.5} position={[0, 5, -9]} scale={[12, 12, 1]} />
         <Lightformer
-          intensity={1}
+          intensity={isLight ? 0.35 : 1}
           position={[-6, 1, -2]}
           scale={[8, 8, 1]}
           rotation-y={Math.PI / 2}
         />
         <Lightformer
-          intensity={1}
+          intensity={isLight ? 0.35 : 1}
           position={[6, 1, -2]}
           scale={[8, 8, 1]}
           rotation-y={-Math.PI / 2}
         />
-        <Lightformer intensity={1} position={[0, 3, 7]} scale={[9, 5, 1]} />
+        <Lightformer intensity={isLight ? 0.4 : 1} position={[0, 3, 7]} scale={[9, 5, 1]} />
       </Environment>
 
       <Suspense fallback={null}>
         <Scene
           reduce={reduce}
           compact={compact}
+          theme={theme}
           hovered={hovered}
           setHovered={setHovered}
           ready={ready}
@@ -837,15 +848,17 @@ export default function BrainOrbsCanvas({
           low thresholds make the whole scene (and the brain) wash out.
           MSAA is off: Intel/ANGLE resolves multisampled render targets very
           slowly through the bloom chain; bloom already softens the edges. */}
-      <EffectComposer multisampling={0}>
-        <Bloom
-          intensity={compact ? 0.5 : 0.7}
-          luminanceThreshold={compact ? 0.55 : 0.5}
-          luminanceSmoothing={0.3}
-          mipmapBlur
-          radius={0.65}
-        />
-      </EffectComposer>
+      {!mobile && (
+        <EffectComposer multisampling={0}>
+          <Bloom
+            intensity={compact ? 0.5 : 0.7}
+            luminanceThreshold={compact ? 0.55 : 0.5}
+            luminanceSmoothing={0.3}
+            mipmapBlur
+            radius={0.65}
+          />
+        </EffectComposer>
+      )}
     </Canvas>
   );
 }

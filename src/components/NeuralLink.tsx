@@ -28,7 +28,7 @@ const SIGNALS = [
 
 export default function NeuralLink() {
   return (
-    <section id="neural" className="relative scroll-mt-24 overflow-hidden py-24 sm:py-32">
+    <section id="neural" className="relative scroll-mt-24 overflow-hidden py-16 sm:py-32">
       <GlowOrb color="electric" className="-right-52 top-10 h-[520px] w-[520px]" opacity={0.12} />
       <GlowOrb color="tech" className="-left-40 bottom-0 h-[420px] w-[420px]" opacity={0.1} />
 

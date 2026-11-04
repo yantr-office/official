@@ -1,6 +1,10 @@
+"use client";
+
+import { useEffect, useRef, useState } from "react";
 import Reveal from "./Reveal";
 import SectionHeading from "./SectionHeading";
 import { GlowOrb } from "./Decorative";
+import MobileCarousel from "./MobileCarousel";
 import { PRICING, PRICING_TIERS, PRICING_NOTE, type PricingRow } from "@/lib/site";
 
 const tierTone: Record<(typeof PRICING_TIERS)[number]["key"], string> = {
@@ -26,8 +30,25 @@ function PriceCell({
 }
 
 export default function Pricing() {
+  const pricingScrollRef = useRef<HTMLDivElement | null>(null);
+  const [pricingActive, setPricingActive] = useState(0);
+
+  useEffect(() => {
+    const el = pricingScrollRef.current;
+    if (!el) return;
+    const onScroll = () => {
+      const maxScrollLeft = el.scrollWidth - el.clientWidth;
+      const progress = maxScrollLeft > 0 ? el.scrollLeft / maxScrollLeft : 0;
+      const lastIndex = Math.max(0, el.children.length - 1);
+      const nextIndex = lastIndex > 0 ? Math.round(progress * lastIndex) : 0;
+      setPricingActive(Math.max(0, Math.min(nextIndex, lastIndex)));
+    };
+    el.addEventListener("scroll", onScroll, { passive: true });
+    return () => el.removeEventListener("scroll", onScroll);
+  }, []);
+
   return (
-    <section id="pricing" className="relative scroll-mt-24 overflow-hidden py-24 sm:py-32">
+    <section id="pricing" className="relative scroll-mt-24 overflow-hidden py-16 sm:py-32">
       <GlowOrb color="ember" className="-right-52 top-16 h-[480px] w-[480px]" opacity={0.08} />
 
       <div className="relative mx-auto max-w-6xl px-6">
@@ -76,25 +97,41 @@ export default function Pricing() {
             </div>
 
             {/* Mobile cards */}
-            <div className="divide-y divide-slate-900/10 md:hidden">
+            <MobileCarousel ariaLabel="Pricing cards" className="md:hidden" showDots={false} scrollRef={pricingScrollRef}>
               {PRICING.map((row, i) => (
-                <Reveal key={row.service} delay={i * 0.04} y={12} className="px-6 py-5">
+                <Reveal key={row.service} delay={i * 0.04} y={12} className="w-[90%] shrink-0 snap-start px-6 pb-5 h-auto">
                   <p className="text-sm font-semibold text-mist">{row.service}</p>
                   <dl className="mt-3 flex flex-col gap-2">
-                    {PRICING_TIERS.map((tier) => (
-                      <div key={tier.key} className="flex items-baseline justify-between gap-4">
-                        <dt className={`font-mono text-[0.62rem] uppercase tracking-[0.18em] ${tierTone[tier.key]}`}>
+                    {PRICING_TIERS.map((tier, tierIndex) => (
+                      <div
+                        key={tier.key}
+                        className={`grid grid-cols-[88px_1fr] items-baseline gap-x-3 ${tierIndex < PRICING_TIERS.length - 1 ? "border-b border-slate-900/5" : ""}`}
+                      >
+                        <dt className={`font-display text-[11px] tracking-[0.14em] uppercase ${tierTone[tier.key]}`}>
                           {tier.label}
                         </dt>
-                        <dd className="text-sm tabular-nums text-mist/80">
-                          <PriceCell row={row} tier={tier.key} />
+                        <dd className="text-right text-[15px] font-medium tabular-nums whitespace-nowrap text-mist/80">
+                          {row[tier.key].replace(/\s*[-–]\s*/g, "–")}
                         </dd>
                       </div>
                     ))}
                   </dl>
                 </Reveal>
               ))}
-            </div>
+            </MobileCarousel>
+          </div>
+
+          {/* Pagination dots — centered below the card */}
+          <div className="mt-4 flex items-center justify-center gap-1.5">
+            {PRICING.map((row, i) => (
+              <button
+                key={row.service}
+                type="button"
+                onClick={() => pricingScrollRef.current?.scrollTo({ left: i * (pricingScrollRef.current?.clientWidth ?? 0), behavior: "smooth" })}
+                aria-label={`Go to pricing card ${i + 1}`}
+                className={`h-1.5 w-1.5 rounded-full transition-all duration-300 ${i === pricingActive ? "w-[18px] bg-ink" : "bg-mist/30"}`}
+              />
+            ))}
           </div>
 
           <p className="mt-6 flex items-start gap-2 text-xs leading-relaxed text-mist/50">

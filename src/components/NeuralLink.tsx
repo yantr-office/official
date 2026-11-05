@@ -73,7 +73,7 @@ export default function NeuralLink() {
           <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_52%_38%,rgba(218,229,245,0.58),rgba(245,248,253,0.18)_48%,transparent_76%)]">
             <BrainOrbs3D />
           </div>
-          <p className="absolute bottom-2 right-4 font-mono text-[0.62rem] uppercase tracking-[0.2em] text-mist/40">
+          <p className="pointer-events-none absolute bottom-2 right-4 font-mono text-[0.62rem] uppercase tracking-[0.2em] text-mist/40">
             one brain · {SOLUTIONS.length} solutions
           </p>
         </Reveal>

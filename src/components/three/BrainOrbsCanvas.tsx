@@ -260,6 +260,7 @@ function Orb({
           position={[0, 0, ORB_R * 0.78]}
           center
           pointerEvents="none"
+          style={{ pointerEvents: "none" }}
           zIndexRange={[20, 0]}
         >
           <span
@@ -708,6 +709,7 @@ function Scene({
           position={[positions[hovered].x, positions[hovered].y + 0.62, 0]}
           center
           pointerEvents="none"
+          style={{ pointerEvents: "none" }}
           zIndexRange={[40, 30]}
         >
           <div className="flex items-center gap-2 whitespace-nowrap rounded-full border border-slate-900/10 bg-white/95 px-3.5 py-1.5 text-xs font-semibold shadow-[0_10px_30px_-12px_rgba(9,30,66,0.45)]">

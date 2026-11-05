@@ -43,7 +43,6 @@ export type Service = {
   description: string;
   deliverables: string[];
   outcome: string;
-  featured?: boolean;
 };
 
 export const SERVICES: Service[] = [
@@ -60,7 +59,6 @@ export const SERVICES: Service[] = [
       "Third-party integrations & data migration",
     ],
     outcome: "Software that removes friction from day one and scales as you grow.",
-    featured: true,
   },
   {
     slug: "it-services",

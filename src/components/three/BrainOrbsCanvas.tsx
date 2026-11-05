@@ -200,7 +200,23 @@ function Orb({
 
   return (
     <group name={`neural-node-${index}`} position={position}>
-      {/* Frosted-glass shell — the raycast target for hover + click */}
+      {/* Frosted-glass shell — visual body */}
+      <mesh scale={[1, 1, 0.62]}>
+        <sphereGeometry args={[ORB_R, 32, 24]} />
+        <meshPhysicalMaterial
+          color="#ffffff"
+          transparent
+          opacity={0.5}
+          roughness={0.4}
+          metalness={0}
+          clearcoat={1}
+          clearcoatRoughness={0.35}
+          envMapIntensity={1.2}
+          depthWrite={false}
+        />
+      </mesh>
+
+      {/* Generous touch hit target — keeps hover/click responsive */}
       <mesh
         scale={[1, 1, 0.62]}
         onPointerOver={(e) => {
@@ -216,18 +232,8 @@ function Orb({
           onActivate();
         }}
       >
-        <sphereGeometry args={[ORB_R, 32, 24]} />
-        <meshPhysicalMaterial
-          color="#ffffff"
-          transparent
-          opacity={0.5}
-          roughness={0.4}
-          metalness={0}
-          clearcoat={1}
-          clearcoatRoughness={0.35}
-          envMapIntensity={1.2}
-          depthWrite={false}
-        />
+        <sphereGeometry args={[ORB_R * 1.35, 24, 18]} />
+        <meshBasicMaterial transparent opacity={0} depthWrite={false} />
       </mesh>
 
       {/* Neon ring */}

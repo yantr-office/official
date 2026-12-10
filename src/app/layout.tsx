@@ -44,8 +44,8 @@ export const metadata: Metadata = {
   creator: "Yantr",
   authors: [{ name: "Yantr" }],
   icons: {
-    icon: [{ url: "/icon.png", type: "image/png" }],
-    apple: [{ url: "/apple-icon.png", type: "image/png" }],
+    icon: [{ url: "/logo.png", type: "image/png" }],
+    apple: [{ url: "/logo.png", type: "image/png" }],
   },
   openGraph: {
     type: "website",

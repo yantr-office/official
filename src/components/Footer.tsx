@@ -70,6 +70,15 @@ export default function Footer() {
                   {COMPANY.phonePrimary}
                 </a>
               </li>
+              <li>
+                <a
+                  href={COMPANY.phoneSecondaryHref}
+                  className="inline-flex items-center gap-2 text-sm text-mist/70 transition-colors hover:text-tech"
+                >
+                  <Phone className="h-4 w-4" aria-hidden="true" />
+                  {COMPANY.phoneSecondary}
+                </a>
+              </li>
               <li className="inline-flex items-center gap-2 text-sm text-mist/70">
                 <MapPin className="h-4 w-4" aria-hidden="true" />
                 {COMPANY.location}

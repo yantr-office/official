@@ -90,6 +90,22 @@ export default function Contact() {
                     </span>
                   </a>
                 </li>
+                <li>
+                  <a
+                    href={COMPANY.phoneSecondaryHref}
+                    className="group flex items-center gap-4 rounded-2xl border border-slate-900/10 bg-ink/40 p-4 transition-all hover:border-tech/50 hover:shadow-glow-electric"
+                  >
+                    <span className="inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-xl border border-tech/25 bg-tech/10 text-tech">
+                      <Phone className="h-5 w-5" aria-hidden="true" />
+                    </span>
+                    <span className="flex flex-col">
+                      <span className="font-mono text-[0.62rem] uppercase tracking-[0.2em] text-mist/40">
+                        Phone
+                      </span>
+                      <span className="text-base font-semibold text-mist">{COMPANY.phoneSecondary}</span>
+                    </span>
+                  </a>
+                </li>
                 <li className="flex items-center gap-4 rounded-2xl border border-slate-900/10 bg-ink/40 p-4">
                   <span className="inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-xl border border-ember/25 bg-ember/10 text-ember">
                     <MapPin className="h-5 w-5" aria-hidden="true" />
@@ -129,13 +145,22 @@ export default function Contact() {
                     Thanks{values.name ? `, ${values.name.split(" ")[0]}` : ""}. We&apos;ll get back to
                     you within 24 hours. Want to skip the wait? Call us directly.
                   </p>
-                  <a
-                    href={COMPANY.phonePrimaryHref}
-                    className="mt-2 inline-flex items-center gap-2 rounded-full border border-slate-900/15 bg-white px-6 py-3 text-sm font-semibold text-mist shadow-sm transition-colors hover:border-tech/50 hover:bg-tech/10"
-                  >
-                    <Phone className="h-4 w-4" aria-hidden="true" />
-                    {COMPANY.phonePrimary}
-                  </a>
+                  <div className="mt-2 flex flex-wrap justify-center gap-2">
+                    <a
+                      href={COMPANY.phonePrimaryHref}
+                      className="inline-flex items-center gap-2 rounded-full border border-slate-900/15 bg-white px-6 py-3 text-sm font-semibold text-mist shadow-sm transition-colors hover:border-tech/50 hover:bg-tech/10"
+                    >
+                      <Phone className="h-4 w-4" aria-hidden="true" />
+                      {COMPANY.phonePrimary}
+                    </a>
+                    <a
+                      href={COMPANY.phoneSecondaryHref}
+                      className="inline-flex items-center gap-2 rounded-full border border-slate-900/15 bg-white px-6 py-3 text-sm font-semibold text-mist shadow-sm transition-colors hover:border-tech/50 hover:bg-tech/10"
+                    >
+                      <Phone className="h-4 w-4" aria-hidden="true" />
+                      {COMPANY.phoneSecondary}
+                    </a>
+                  </div>
                 </div>
               ) : (
                 <>

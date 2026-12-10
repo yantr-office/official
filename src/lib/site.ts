@@ -23,6 +23,8 @@ export const COMPANY = {
   location: "India",
   phonePrimary: "+91 62968 21825",
   phonePrimaryHref: "tel:+916296821825",
+  phoneSecondary: "+91 90644 75343",
+  phoneSecondaryHref: "tel:+919064475343",
   copyright: "© 2026 Yantr. All rights reserved.",
 } as const;
 

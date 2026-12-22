@@ -5,6 +5,9 @@ import { ArrowLeft, ArrowUpRight, Check } from "lucide-react";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import { SOLUTIONS, solutionBySlug } from "@/lib/solutions";
+import { getServerLocale } from "@/lib/i18n/server";
+import { t } from "@/lib/i18n/dictionary";
+import type { LocaleCode } from "@/lib/i18n/locales";
 
 type Props = { params: Promise<{ slug: string }> };
 
@@ -33,6 +36,9 @@ export default async function SolutionPage({ params }: Props) {
   const solution = solutionBySlug(slug);
   if (!solution) notFound();
 
+  const locale = (await getServerLocale()) as LocaleCode;
+  const T = (key: string) => t(locale, key);
+
   const Icon = solution.icon;
   const others = SOLUTIONS.filter((s) => s.slug !== solution.slug);
   const accent = solution.color;
@@ -54,7 +60,7 @@ export default async function SolutionPage({ params }: Props) {
               className="inline-flex items-center gap-2 font-mono text-[0.7rem] uppercase tracking-[0.2em] text-mist/55 transition-colors hover:text-mist"
             >
               <ArrowLeft className="h-3.5 w-3.5" aria-hidden="true" />
-              All solutions
+              {T("cta_all_solutions")}
             </Link>
 
             <div className="mt-8 flex items-center gap-3">
@@ -68,7 +74,7 @@ export default async function SolutionPage({ params }: Props) {
                 className="font-mono text-[0.68rem] uppercase tracking-[0.25em]"
                 style={{ color: accent }}
               >
-                Yantr solution
+                {T("services_solution_tag")}
               </span>
             </div>
 
@@ -113,7 +119,7 @@ export default async function SolutionPage({ params }: Props) {
                 href="/#contact"
                 className="group inline-flex items-center gap-2 rounded-full bg-ember px-7 py-3.5 text-sm font-semibold text-ink transition-all hover:shadow-glow-ember hover:brightness-110"
               >
-                Start this project
+                {T("solution_start_project")}
                 <ArrowUpRight
                   className="h-4 w-4 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
                   aria-hidden="true"
@@ -123,17 +129,16 @@ export default async function SolutionPage({ params }: Props) {
                 href="/#pricing"
                 className="inline-flex items-center gap-2 rounded-full border border-slate-900/15 bg-white px-7 py-3.5 text-sm font-semibold text-mist shadow-sm transition-colors hover:border-electric/60"
               >
-                See pricing
+                {T("solution_see_pricing")}
               </Link>
             </div>
           </div>
         </section>
 
-        {/* The other solutions */}
         <section aria-label="Other solutions" className="relative overflow-hidden py-16 sm:py-20">
           <div className="mx-auto max-w-5xl px-6">
             <h2 className="font-mono text-[0.68rem] uppercase tracking-[0.25em] text-mist/50">
-              One brain · six solutions
+              {T("services_other_solutions")}
             </h2>
             <ul className="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
               {others.map((other) => {
@@ -166,7 +171,7 @@ export default async function SolutionPage({ params }: Props) {
                         className="mt-auto font-mono text-[0.62rem] uppercase tracking-[0.18em] opacity-70 transition-opacity group-hover:opacity-100"
                         style={{ color: other.color }}
                       >
-                        View details →
+                        {T("services_view_details")}
                       </span>
                     </Link>
                   </li>

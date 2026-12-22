@@ -4,6 +4,9 @@ import { ArrowLeft, ArrowUpRight } from "lucide-react";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import { SOLUTIONS } from "@/lib/solutions";
+import { getServerLocale } from "@/lib/i18n/server";
+import { t } from "@/lib/i18n/dictionary";
+import type { LocaleCode } from "@/lib/i18n/locales";
 
 export const metadata: Metadata = {
   title: "Solutions",
@@ -11,7 +14,10 @@ export const metadata: Metadata = {
     "Six solutions from one brain — AI, web, cloud, UI/UX, SaaS and automation.",
 };
 
-export default function ServicesIndex() {
+export default async function ServicesIndex() {
+  const locale = (await getServerLocale()) as LocaleCode;
+  const T = (key: string) => t(locale, key);
+
   return (
     <>
       <Navbar />
@@ -29,17 +35,14 @@ export default function ServicesIndex() {
               className="inline-flex items-center gap-2 font-mono text-[0.7rem] uppercase tracking-[0.2em] text-mist/55 transition-colors hover:text-mist"
             >
               <ArrowLeft className="h-3.5 w-3.5" aria-hidden="true" />
-              Home
+              {T("cta_go_home")}
             </Link>
 
             <h1 className="mt-8 font-display text-4xl font-bold leading-[1.05] tracking-tight text-mist sm:text-6xl">
-              One brain.{" "}
-              <span className="text-gradient-electric">Six solutions.</span>
+              {T("services_index_title")}
             </h1>
             <p className="mt-5 max-w-2xl text-base leading-relaxed text-mist/65 sm:text-lg">
-              Every service below plugs into the same engineering team — pick the
-              one that hurts most, or start with a conversation and we&apos;ll
-              map the order ourselves.
+              {T("services_index_sub")}
             </p>
 
             <ul className="mt-12 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">

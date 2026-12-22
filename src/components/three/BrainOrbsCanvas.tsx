@@ -822,7 +822,6 @@ export default function BrainOrbsCanvas({
 
       {/* Local studio environment (no network fetch) for glossy reflections */}
       <Environment resolution={128} frames={1}>
-        <color attach="background" args={[isLight ? "#ffffff" : "#dbe4f7"]} />
         <Lightformer intensity={isLight ? 0.5 : 1.5} position={[0, 5, -9]} scale={[12, 12, 1]} />
         <Lightformer
           intensity={isLight ? 0.35 : 1}

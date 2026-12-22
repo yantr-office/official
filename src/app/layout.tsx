@@ -2,6 +2,10 @@ import type { Metadata } from "next";
 import { Inter, Space_Grotesk, JetBrains_Mono } from "next/font/google";
 import "./globals.css";
 import { ThemeProvider } from "@/components/ThemeProvider";
+import { LocaleProvider } from "@/components/LocaleProvider";
+import { cookies } from "next/headers";
+import { DEFAULT_LOCALE, getLocale, isSupportedLocale, type LocaleCode } from "@/lib/i18n/locales";
+import { getExchangeRatesServer } from "@/lib/currency-server";
 
 const spaceGrotesk = Space_Grotesk({
   variable: "--font-space-grotesk",
@@ -22,7 +26,6 @@ const jetbrainsMono = JetBrains_Mono({
 });
 
 export const metadata: Metadata = {
-  // TODO: replace with the real production domain once it's live.
   metadataBase: new URL("https://yantr.solutions"),
   title: {
     default: "Yantr — Software, IT, AI, Cloud & SaaS Solutions for Business Growth",
@@ -67,21 +70,33 @@ export const metadata: Metadata = {
   },
 };
 
-export default function RootLayout({
+export default async function RootLayout({
   children,
 }: Readonly<{
   children: React.ReactNode;
 }>) {
+  const cookieStore = await cookies();
+  const storedLocale = cookieStore.get("yantr_locale")?.value;
+  const locale: string = isSupportedLocale(storedLocale ?? "") ? storedLocale! : DEFAULT_LOCALE;
+  const localeData = getLocale(locale);
+  const rates = await getExchangeRatesServer();
+
+  const storedTheme = cookieStore.get("theme")?.value;
+  const theme: "light" | "dark" = storedTheme === "dark" ? "dark" : "light";
+
   return (
-    <html
-      lang="en"
-      data-scroll-behavior="smooth"
-      className={`${spaceGrotesk.variable} ${inter.variable} ${jetbrainsMono.variable} h-full antialiased`}
-    >
-      <body className="min-h-full flex flex-col bg-ink text-mist">
-        <script
-          dangerouslySetInnerHTML={{
-            __html: `(function () {
+    <LocaleProvider locale={locale as LocaleCode} rates={rates}>
+      <html
+        lang={localeData.code.replace("_", "-")}
+        dir={localeData.direction}
+        data-scroll-behavior="smooth"
+        data-theme={theme}
+        className={`${spaceGrotesk.variable} ${inter.variable} ${jetbrainsMono.variable} h-full antialiased`}
+      >
+        <body className="min-h-full flex flex-col bg-ink text-mist">
+          <script
+            dangerouslySetInnerHTML={{
+              __html: `(function () {
   var KNOWN = [
     "data-gr-ext-installed",
     "data-gr-c-s-loaded",
@@ -125,10 +140,11 @@ export default function RootLayout({
     attributeFilter: KNOWN
   });
 })();`,
-          }}
-        />
-        <ThemeProvider>{children}</ThemeProvider>
-      </body>
-    </html>
+            }}
+          />
+          <ThemeProvider theme={theme}>{children}</ThemeProvider>
+        </body>
+      </html>
+    </LocaleProvider>
   );
 }

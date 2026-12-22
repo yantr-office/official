@@ -1,6 +1,6 @@
 "use client";
 
-import { createContext, useContext, useEffect, useSyncExternalStore, type ReactNode } from "react";
+import { createContext, useContext, useEffect, useState, type ReactNode } from "react";
 
 export type Theme = "light" | "dark";
 
@@ -15,52 +15,33 @@ const ThemeContext = createContext<ThemeContextValue>({
 });
 
 const THEME_STORAGE_KEY = "theme";
-const themeListeners = new Set<() => void>();
 
-function emitThemeChange() {
-  for (const listener of themeListeners) {
-    listener();
-  }
-}
-
-function subscribeToTheme(listener: () => void) {
-  themeListeners.add(listener);
-  return () => {
-    themeListeners.delete(listener);
-  };
-}
-
-function getThemeSnapshot(): Theme {
-  if (typeof window === "undefined") {
-    return "light";
-  }
-  const stored = window.localStorage.getItem(THEME_STORAGE_KEY);
-  return stored === "dark" ? "dark" : "light";
-}
-
-function getThemeServerSnapshot(): Theme {
-  return "light";
-}
-
-function setThemeValue(next: Theme) {
-  if (typeof window !== "undefined") {
-    window.localStorage.setItem(THEME_STORAGE_KEY, next);
-    document.documentElement.dataset.theme = next;
-  }
-  emitThemeChange();
-}
-
-export function ThemeProvider({ children }: { children: ReactNode }) {
-  const theme = useSyncExternalStore(subscribeToTheme, getThemeSnapshot, getThemeServerSnapshot);
+export function ThemeProvider({
+  children,
+  theme: serverTheme,
+}: {
+  children: ReactNode;
+  theme?: Theme;
+}) {
+  // Initialize from server-rendered theme prop (cookie value). This matches
+  // the SSR'd data-theme attribute on <html>, preventing hydration mismatch.
+  const [theme, setTheme] = useState<Theme>(() => serverTheme ?? "light");
 
   useEffect(() => {
     document.documentElement.dataset.theme = theme;
   }, [theme]);
 
-  const setTheme = (next: Theme) => setThemeValue(next);
+  const setThemeValue = (next: Theme) => {
+    setTheme(next);
+    if (typeof window !== "undefined") {
+      window.localStorage.setItem(THEME_STORAGE_KEY, next);
+      document.cookie = `theme=${next}; path=/; max-age=31536000; SameSite=Lax`;
+      document.documentElement.dataset.theme = next;
+    }
+  };
 
   return (
-    <ThemeContext.Provider value={{ theme, setTheme }}>
+    <ThemeContext.Provider value={{ theme, setTheme: setThemeValue }}>
       {children}
     </ThemeContext.Provider>
   );

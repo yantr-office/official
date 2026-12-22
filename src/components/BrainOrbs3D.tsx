@@ -62,6 +62,14 @@ export default function BrainOrbs3D({ className = "" }: { className?: string }) 
       data-near={near ? "1" : "0"}
       data-frameloop={active ? "always" : "never"}
       className={`relative h-full w-full ${className}`}
+      style={{
+        WebkitMaskImage:
+          "linear-gradient(to right, transparent, #000 12%, #000 88%, transparent), linear-gradient(to bottom, transparent, #000 10%, #000 96%, transparent)",
+        maskImage:
+          "linear-gradient(to right, transparent, #000 12%, #000 88%, transparent), linear-gradient(to bottom, transparent, #000 10%, #000 96%, transparent)",
+        WebkitMaskComposite: "intersect",
+        maskComposite: "intersect",
+      }}
     >
       {/* Static brain sits *behind* the canvas, so while the chunk loads, or
           while the loop is paused off-screen (blank first frame), the section

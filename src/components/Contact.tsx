@@ -1,6 +1,7 @@
 "use client";
 
 import { useState, type FormEvent } from "react";
+import { useLocale } from "@/components/LocaleProvider";
 import { Phone, MapPin, ArrowUpRight, CheckCircle2, Loader2 } from "lucide-react";
 import Reveal from "./Reveal";
 import SectionHeading from "./SectionHeading";
@@ -15,6 +16,7 @@ type Status = "idle" | "sending" | "sent";
 const initialForm: FormState = { name: "", email: "", phone: "", message: "" };
 
 export default function Contact() {
+  const { t } = useLocale();
   const [values, setValues] = useState<FormState>(initialForm);
   const [status, setStatus] = useState<Status>("idle");
   const [error, setError] = useState("");
@@ -29,14 +31,12 @@ export default function Contact() {
     setError("");
     setStatus("sending");
 
-    // Async round-trip — non-blocking, ready to swap for a real endpoint.
     try {
       await wait(900);
-      // Yield once more so the success paint lands smoothly.
       await Promise.resolve();
       setStatus("sent");
     } catch {
-      setError("Something went wrong. Please try again or call us directly.");
+      setError(t("contact_error"));
       setStatus("idle");
     }
   }
@@ -48,28 +48,26 @@ export default function Contact() {
 
       <div className="relative mx-auto max-w-6xl px-6">
         <SectionHeading
-          eyebrow="Contact"
+          eyebrow={t("contact_eyebrow")}
           title={
             <>
-              Let&apos;s talk about{" "}
-              <span className="text-gradient-electric">what you&apos;re building.</span>
+              {t("contact_title")}
             </>
           }
-          sub="Tell us where your business is stuck, and we'll tell you exactly how we'd unstick it — usually within the same conversation."
+          sub={t("contact_sub")}
         />
 
         <div className="mt-14 grid gap-8 lg:grid-cols-[0.85fr_1.15fr]">
-          {/* Direct contact info */}
           <Reveal>
             <div className="relative flex h-full flex-col gap-6 overflow-hidden rounded-3xl border border-slate-900/10 bg-surface/60 p-8">
               <WireShape variant="cube" color="tech" className="absolute -right-8 -top-8 h-28 w-28 opacity-40" />
 
               <div>
                 <h3 className="font-display text-xl font-bold tracking-tight text-mist">
-                  Direct line
+                  {t("contact_direct_line")}
                 </h3>
                 <p className="mt-1 text-sm text-mist/60">
-                  Prefer to talk? Call us — a real person picks up.
+                  {t("contact_direct_line_desc")}
                 </p>
               </div>
 
@@ -84,7 +82,7 @@ export default function Contact() {
                     </span>
                     <span className="flex flex-col">
                       <span className="font-mono text-[0.62rem] uppercase tracking-[0.2em] text-mist/40">
-                        Phone
+                        {t("contact_phone")}
                       </span>
                       <span className="text-base font-semibold text-mist">{COMPANY.phonePrimary}</span>
                     </span>
@@ -100,7 +98,7 @@ export default function Contact() {
                     </span>
                     <span className="flex flex-col">
                       <span className="font-mono text-[0.62rem] uppercase tracking-[0.2em] text-mist/40">
-                        Phone
+                        {t("contact_phone")}
                       </span>
                       <span className="text-base font-semibold text-mist">{COMPANY.phoneSecondary}</span>
                     </span>
@@ -112,20 +110,19 @@ export default function Contact() {
                   </span>
                   <span className="flex flex-col">
                     <span className="font-mono text-[0.62rem] uppercase tracking-[0.2em] text-mist/40">
-                      Location
+                      {t("contact_location")}
                     </span>
-                    <span className="text-base font-semibold text-mist">India — serving clients globally</span>
+                    <span className="text-base font-semibold text-mist">{t("company_location")}</span>
                   </span>
                 </li>
               </ul>
 
               <p className="mt-auto border-t border-slate-900/10 pt-5 font-mono text-[0.65rem] uppercase tracking-[0.2em] text-mist/40">
-                avg. response · under 24 hours
+                {t("contact_response_under_24h")}
               </p>
             </div>
           </Reveal>
 
-          {/* Form */}
           <Reveal delay={0.12}>
             <form
               onSubmit={handleSubmit}
@@ -139,11 +136,10 @@ export default function Contact() {
                     <CheckCircle2 className="h-8 w-8" aria-hidden="true" />
                   </span>
                   <h3 className="font-display text-2xl font-bold tracking-tight text-mist">
-                    Message received.
+                    {t("contact_message_received")}
                   </h3>
                   <p className="max-w-sm text-sm leading-relaxed text-mist/65">
-                    Thanks{values.name ? `, ${values.name.split(" ")[0]}` : ""}. We&apos;ll get back to
-                    you within 24 hours. Want to skip the wait? Call us directly.
+                    {t("contact_thanks").replace("{{name}}", values.name ? `, ${values.name.split(" ")[0]}` : "")}
                   </p>
                   <div className="mt-2 flex flex-wrap justify-center gap-2">
                     <a
@@ -165,7 +161,19 @@ export default function Contact() {
               ) : (
                 <>
                   {FORM_FIELDS.map((field) => {
-                    const label = `${field.label}${field.required ? " *" : ""}`;
+                    const labelKeyMap: Record<string, string> = {
+                      name: "contact_form_name",
+                      email: "contact_form_email",
+                      phone: "contact_form_phone",
+                      message: "contact_form_message",
+                    };
+                    const placeholderKeyMap: Record<string, string> = {
+                      name: "contact_name_placeholder",
+                      email: "contact_email_placeholder",
+                      phone: "contact_phone_placeholder",
+                      message: "contact_message_placeholder",
+                    };
+                    const label = `${t(labelKeyMap[field.name] ?? field.label)}${field.required ? ` ${t("contact_required")}` : ""}`;
                     if (field.type === "textarea") {
                       return (
                         <div key={field.name} className="flex flex-col gap-2">
@@ -180,7 +188,7 @@ export default function Contact() {
                             name={field.name}
                             required={field.required}
                             rows={5}
-                            placeholder={field.placeholder}
+                            placeholder={t(placeholderKeyMap[field.name] ?? field.placeholder)}
                             value={values[field.name]}
                             onChange={(e) => handleChange(field.name, e.target.value)}
                             className="resize-none rounded-xl border border-slate-900/10 bg-ink/50 px-4 py-3 text-base text-mist placeholder:text-mist/30 transition-colors focus:border-tech/60 focus:outline-none sm:text-sm"
@@ -201,7 +209,7 @@ export default function Contact() {
                           name={field.name}
                           type={field.type}
                           required={field.required}
-                          placeholder={field.placeholder}
+                          placeholder={t(placeholderKeyMap[field.name] ?? field.placeholder)}
                           value={values[field.name]}
                           onChange={(e) => handleChange(field.name, e.target.value)}
                           className="rounded-xl border border-slate-900/10 bg-ink/50 px-4 py-3 text-base text-mist placeholder:text-mist/30 transition-colors focus:border-tech/60 focus:outline-none sm:text-sm"
@@ -224,18 +232,18 @@ export default function Contact() {
                     {status === "sending" ? (
                       <>
                         <Loader2 className="h-4 w-4 animate-spin" aria-hidden="true" />
-                        Sending…
+                        {t("contact_sending")}
                       </>
                     ) : (
                       <>
-                        Send message
+                        {t("contact_send_message")}
                         <ArrowUpRight className="h-4 w-4 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
                       </>
                     )}
                   </button>
 
                   <p className="text-xs text-mist/40">
-                    Front-end only — no data is stored or sent anywhere yet.
+                    {t("contact_frontend_only")}
                   </p>
                 </>
               )}

@@ -1,8 +1,13 @@
+"use client";
+
 import Reveal from "./Reveal";
 import SectionHeading from "./SectionHeading";
+import { useLocale } from "@/components/LocaleProvider";
 import { WireShape } from "./Decorative";
 
 export default function About() {
+  const { t } = useLocale();
+
   return (
     <section id="about" className="relative scroll-mt-24 overflow-hidden py-16 sm:py-32">
       <div className="mx-auto grid max-w-6xl items-center gap-8 px-6 lg:grid-cols-[0.9fr_1.1fr] lg:gap-12">
@@ -25,33 +30,26 @@ export default function About() {
         <div className="flex flex-col gap-6">
           <SectionHeading
             align="left"
-            eyebrow="Who we are"
+            eyebrow={t("about_eyebrow")}
             title={
               <>
-                Built to be the <span className="text-electric">unfair advantage</span> behind
-                growing businesses.
+                {t("about_title")}
               </>
             }
           />
           <Reveal delay={0.1}>
             <p className="text-base leading-relaxed text-mist/70 sm:text-lg">
-              Yantr is a technology company built on a simple belief: software should pay
-              for itself. We exist to design and ship the most optimal, high-performance solutions —
-              the kind that remove friction, automate the manual, and give businesses room to move
-              faster than their competition.
+              {t("about_p1")}
             </p>
           </Reveal>
           <Reveal delay={0.18}>
             <p className="text-base leading-relaxed text-mist/70 sm:text-lg">
-              Based in India and serving clients everywhere, we operate as engineers who care about
-              outcomes, not deliverables. Every system we touch is engineered to be fast, reliable,
-              and built for scale — so when your business grows, your tech stack grows with it.
+              {t("about_p2")}
             </p>
           </Reveal>
           <Reveal delay={0.26}>
             <p className="border-l-2 border-ember pl-4 text-base font-medium text-mist/85 sm:text-lg">
-              &ldquo;We don&apos;t build ordinary solutions. We build the ones that make businesses grow
-              fast.&rdquo;
+              &ldquo;{t("about_quote")}&rdquo;
             </p>
           </Reveal>
         </div>

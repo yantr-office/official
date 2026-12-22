@@ -47,6 +47,25 @@ export type Service = {
   outcome: string;
 };
 
+export type ServiceSlug =
+  | "custom_software"
+  | "it_services"
+  | "ai_services"
+  | "saas_products"
+  | "inventory_management"
+  | "cloud_computing"
+  | "web_development";
+
+export const BRAVURA_SERVICE_ORDER: ServiceSlug[] = [
+  "custom_software",
+  "it_services",
+  "ai_services",
+  "saas_products",
+  "inventory_management",
+  "cloud_computing",
+  "web_development",
+];
+
 export const SERVICES: Service[] = [
   {
     slug: "custom-software",
@@ -159,6 +178,13 @@ export type PricingRow = {
   launch: string;
   growth: string;
   enterprise: string;
+  launchMin: number;
+  launchMax: number | null;
+  growthMin: number;
+  growthMax: number | null;
+  enterpriseMin: number | null;
+  enterpriseMax: number | null;
+  perMonth: boolean;
 };
 
 export const PRICING: PricingRow[] = [
@@ -167,42 +193,91 @@ export const PRICING: PricingRow[] = [
     launch: "₹5,000 – ₹15,000",
     growth: "₹25,000 – ₹60,000",
     enterprise: "₹1,00,000+",
+    launchMin: 5000,
+    launchMax: 15000,
+    growthMin: 25000,
+    growthMax: 60000,
+    enterpriseMin: 100000,
+    enterpriseMax: null,
+    perMonth: false,
   },
   {
     service: "Custom Software Development",
     launch: "₹30,000 – ₹80,000",
     growth: "₹1,00,000 – ₹3,50,000",
     enterprise: "₹5,00,000+",
+    launchMin: 30000,
+    launchMax: 80000,
+    growthMin: 100000,
+    growthMax: 350000,
+    enterpriseMin: 500000,
+    enterpriseMax: null,
+    perMonth: false,
   },
   {
     service: "AI Services",
     launch: "₹15,000 – ₹40,000",
     growth: "₹60,000 – ₹2,00,000",
     enterprise: "₹3,00,000+",
+    launchMin: 15000,
+    launchMax: 40000,
+    growthMin: 60000,
+    growthMax: 200000,
+    enterpriseMin: 300000,
+    enterpriseMax: null,
+    perMonth: false,
   },
   {
     service: "SaaS Products",
     launch: "₹999 – ₹2,999/mo",
     growth: "₹4,999 – ₹14,999/mo",
     enterprise: "Custom",
+    launchMin: 999,
+    launchMax: 2999,
+    growthMin: 4999,
+    growthMax: 14999,
+    enterpriseMin: null,
+    enterpriseMax: null,
+    perMonth: true,
   },
   {
     service: "Inventory Management Systems",
     launch: "₹20,000 – ₹45,000",
     growth: "₹55,000 – ₹1,50,000",
     enterprise: "₹2,00,000+",
+    launchMin: 20000,
+    launchMax: 45000,
+    growthMin: 55000,
+    growthMax: 150000,
+    enterpriseMin: 200000,
+    enterpriseMax: null,
+    perMonth: false,
   },
   {
     service: "Cloud Computing",
     launch: "₹5,000 – ₹15,000/mo",
     growth: "₹20,000 – ₹50,000/mo",
     enterprise: "₹75,000+/mo",
+    launchMin: 5000,
+    launchMax: 15000,
+    growthMin: 20000,
+    growthMax: 50000,
+    enterpriseMin: 75000,
+    enterpriseMax: null,
+    perMonth: true,
   },
   {
     service: "IT Services & Consulting",
     launch: "₹3,000 – ₹8,000/mo",
     growth: "₹10,000 – ₹25,000/mo",
     enterprise: "₹30,000+/mo",
+    launchMin: 3000,
+    launchMax: 8000,
+    growthMin: 10000,
+    growthMax: 25000,
+    enterpriseMin: 30000,
+    enterpriseMax: null,
+    perMonth: true,
   },
 ];
 

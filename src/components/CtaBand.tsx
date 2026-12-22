@@ -1,8 +1,13 @@
+"use client";
+
 import { ArrowUpRight } from "lucide-react";
+import { useLocale } from "@/components/LocaleProvider";
 import Reveal from "./Reveal";
 import { GlowOrb, GridBackdrop, WireShape } from "./Decorative";
 
 export default function CtaBand() {
+  const { t } = useLocale();
+
   return (
     <section id="cta" className="relative overflow-hidden py-16 sm:py-32">
       <GridBackdrop />
@@ -15,14 +20,14 @@ export default function CtaBand() {
 
         <Reveal>
           <h2 className="font-display text-balance text-4xl font-bold leading-[1.1] tracking-tight text-mist sm:text-6xl">
-            Your growth curve is <span className="text-gradient-electric">waiting.</span>
+            {t("cta_talk_to_us")}
+            <span className="text-gradient-electric">.</span>
           </h2>
         </Reveal>
 
         <Reveal delay={0.1}>
           <p className="max-w-2xl text-balance text-base leading-relaxed text-mist/70 sm:text-xl">
-            Every day spent running on ordinary software is a day your competition gets further
-            ahead. Let&apos;s build the system that makes your business move faster.
+            {t("contact_sub")}
           </p>
         </Reveal>
 
@@ -31,14 +36,14 @@ export default function CtaBand() {
             href="#contact"
             className="group inline-flex items-center gap-2 rounded-full bg-ember px-8 py-4 text-sm font-semibold text-ink transition-all hover:shadow-glow-ember hover:brightness-110"
           >
-            Talk to Us
+            {t("cta_talk_to_us")}
             <ArrowUpRight className="h-4 w-4 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
           </a>
           <a
             href="#services"
             className="inline-flex items-center gap-2 rounded-full border border-slate-900/15 bg-white px-8 py-4 text-sm font-semibold text-mist shadow-sm transition-colors hover:border-electric/60 hover:bg-[#0052CC]/5"
           >
-            Explore services
+            {t("cta_explore_services")}
           </a>
         </Reveal>
 

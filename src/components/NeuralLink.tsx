@@ -4,7 +4,7 @@ import { BrainCircuit, Zap, Workflow } from "lucide-react";
 import { useLocale } from "@/components/LocaleProvider";
 import Reveal from "./Reveal";
 import SectionHeading from "./SectionHeading";
-import BrainOrbs3D from "./BrainOrbs3D";
+import InteractiveBrain from "./InteractiveBrain";
 import { GlowOrb } from "./Decorative";
 import { SOLUTIONS } from "@/lib/solutions";
 
@@ -71,11 +71,9 @@ export default function NeuralLink() {
           </div>
         </div>
 
-        <Reveal delay={0.15} className="relative h-[440px] min-w-0 sm:h-[520px] lg:h-[620px]">
-          <div className="absolute inset-0 bg-transparent">
-            <BrainOrbs3D />
-          </div>
-          <p className="pointer-events-none absolute bottom-2 right-4 font-mono text-[0.62rem] uppercase tracking-[0.2em] text-mist/40">
+        <Reveal delay={0.15} className="relative min-w-0">
+          <InteractiveBrain />
+          <p className="pointer-events-none mt-2 text-right font-mono text-[0.62rem] uppercase tracking-[0.2em] text-mist/40">
             {t("neural_one_brain").replace("{{count}}", String(SOLUTIONS.length))}
           </p>
         </Reveal>
